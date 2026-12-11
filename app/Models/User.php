@@ -6,6 +6,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Enums\Role;
+use Dom\Comment;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -33,6 +36,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    protected $attributes = [
+        'role'=>'customer',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -43,6 +50,38 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role'=>Role::class,
         ];
+    }
+
+
+    public function tickets():HasMany{
+        return $this->hasMany(Ticket::class);
+    }
+
+    public function assignedTickets():HasMany{
+        return $this->hasMany(Ticket::class, 'assigned_to');
+    }
+
+    public function comments(): HasMany{
+        return $this->hasMany(Comment::class);
+    }
+
+    public function isAdmin(): bool{
+        return $this->role===Role::Admin;
+    }
+
+    public function isAgent(): bool{
+        return $this->role===Role::Agent;
+    }
+
+    public function isCustomer():bool{
+        return $this->role===Role::Customer;
+    }
+
+    //agent ve ya admin
+
+    public function isStaff():bool{
+        return $this->isAgent() || $this->isAdmin();
     }
 }

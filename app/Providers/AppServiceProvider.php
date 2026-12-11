@@ -2,8 +2,14 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use App\Models\Comment;
+use App\Models\Ticket;
+use Illuminate\Database\Eloquent\Relations\Relation;
 
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Pagination\Paginator;
+
+Paginator::useBootstrapFive();
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -19,6 +25,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Relation::enforceMorphMap([
+            'ticket'=> Ticket::class,
+            'comment'=>Comment::class,
+        ]);
     }
 }

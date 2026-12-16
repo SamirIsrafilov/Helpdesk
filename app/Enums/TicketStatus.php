@@ -40,4 +40,19 @@ enum TicketStatus: string{
     public static function values(): array{
         return array_column(self::cases(), 'value');
     }
+
+
+    public function allowedTransitions(): array{
+        return match ($this){
+            self::Open=>[self::InProgress, self::Resolved],
+            self::InProgress=>[self::WaitingCustomer, self::Resolved],
+            self::WaitingCustomer=>[self::InProgress, self::Resolved],
+            self::Resolved=>[self::InProgress, self::Closed],
+            self::Closed=>[],
+        };
+    }
+
+    public function canTransitionTo(self $to):bool{
+        return in_array($to, $this->allowedTransitions(), true);
+    }
 }

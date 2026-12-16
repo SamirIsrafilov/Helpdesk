@@ -1,16 +1,29 @@
 <!DOCTYPE html>
 <html lang="az">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Helpdesk')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background: #f4f6fb; }
-        .card { border: 0; border-radius: .9rem; }
-        .auth-wrap { min-height: 70vh; display: flex; align-items: center; }
+        body {
+            background: #f4f6fb;
+        }
+
+        .card {
+            border: 0;
+            border-radius: .9rem;
+        }
+
+        .auth-wrap {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+        }
     </style>
 </head>
+
 <body>
     <nav class="navbar navbar-expand navbar-dark bg-dark shadow-sm">
         <div class="container">
@@ -20,12 +33,16 @@
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"
-                           href="{{ route('dashboard') }}">Dashboard</a>
+                            href="{{ route('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('tickets.*') ? 'active' : '' }}"
+                            href="{{ route('tickets.index') }}">Ticketlər</a>
                     </li>
                     @if (auth()->user()->isAdmin())
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}"
-                               href="{{ route('admin.users.index') }}">İstifadəçilər</a>
+                                href="{{ route('admin.users.index') }}">İstifadəçilər</a>
                         </li>
                     @endif
                 </ul>
@@ -57,4 +74,5 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>
